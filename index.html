@@ -634,10 +634,10 @@ function makePuddle() {
 
 function randomType() {
   const r = Math.random();
-  if (r < 0.34) return makeSpikeTrap();
-  if (r < 0.62) return makeBoulder();
-  if (r < 0.82) return makePuddle();
-  return makeSaw();
+  if (r < 0.34) return makeSpikeTrap;
+  if (r < 0.62) return makeBoulder;
+  if (r < 0.82) return makePuddle;
+  return makeSaw;
 }
 
 const obstacles = [];
@@ -900,6 +900,7 @@ window.addEventListener('resize', () => {
 const clock = new THREE.Clock();
 
 renderer.setAnimationLoop(() => {
+  try {
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
 
@@ -958,6 +959,9 @@ renderer.setAnimationLoop(() => {
   camera.lookAt(0, 1.05, -5);
 
   renderer.render(scene, camera);
+  } catch (err) {
+    console.error('game loop error', err);
+  }
 });
 </script>
 </body>
